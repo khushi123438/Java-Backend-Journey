@@ -418,11 +418,7 @@ The row remains in MySQL, but its `is_deleted` column becomes `true`. The normal
 
 ---
 
-# Lecture 14–15: Architecture Notes
-
-These lectures explain what happens behind the code above. They do not require separate classes in this REST project.
-
-## 12. Servlet and Tomcat (Lecture 14)
+## 12. Servlet and Tomcat 
 
 - A Servlet is a Java server-side component that handles HTTP requests and responses.
 - Tomcat is a Servlet Container that manages servlet execution.
@@ -434,7 +430,7 @@ These lectures explain what happens behind the code above. They do not require s
 
 Modern Tomcat 10+ uses `jakarta.servlet.*`. Older Tomcat 9 applications use `javax.servlet.*`.
 
-## 13. Spring MVC request flow (Lecture 15)
+## 13. Spring MVC request flow 
 
 For a request such as `GET /students/1`:
 
@@ -535,17 +531,6 @@ A ViewResolver can map `home` to a JSP such as `/WEB-INF/views/home.jsp`. JSP re
 This JSP flow is separate from the JSON response flow used by the Student REST API above.
 
 ---
-
-## 14. Lecture coverage checklist
-
-- [x] Lecture 11: CRUD application structure and API architecture
-- [x] Lecture 12: MySQL, JPA entity and Spring Data repository methods
-- [x] Lecture 13: Soft Delete and custom derived query methods
-- [x] Lecture 14: Servlet, Tomcat, lifecycle, JAR/WAR and embedded server concepts
-- [x] Lecture 15: DispatcherServlet, HandlerMapping, HandlerAdapter, request mapping and JSP/ViewResolver concepts
-- [ ] Lecture 16: DTOs and validation — intentionally not included
-
-## 15. Important learning notes
 
 1. This is a learning project, not a production-ready API.
 2. It intentionally does not include DTOs, validation, centralized exception handling, authentication or authorization; those are later topics.
