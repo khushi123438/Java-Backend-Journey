@@ -1,20 +1,31 @@
+package com.example.student.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "students")
 public class Student {
 
-    private int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String name;
     private String email;
-    private String branch;
+    private int age;
 
-    public Student(int id, String name,
-                   String email, String branch) {
+    private boolean isDeleted = false;
 
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.branch = branch;
+    public Student() {
     }
 
-    public int getId() {
+    public Student(String name, String email, int age) {
+        this.name = name;
+        this.email = email;
+        this.age = age;
+    }
+
+    public Long getId() {
         return id;
     }
 
@@ -26,7 +37,27 @@ public class Student {
         return email;
     }
 
-    public String getBranch() {
-        return branch;
+    public int getAge() {
+        return age;
+    }
+
+    public boolean isDeleted() {
+        return isDeleted;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setDeleted(boolean deleted) {
+        isDeleted = deleted;
     }
 }
